@@ -1,0 +1,6 @@
+@use '../abstracts/variables' as *;
+
+.customer-layout__main {
+  min-height: calc(100vh - #{$header-height});
+  padding-block: $space-8;
+}

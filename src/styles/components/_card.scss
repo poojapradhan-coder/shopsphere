@@ -1,0 +1,18 @@
+@use '../abstracts/variables' as *;
+
+.card {
+  padding: $space-4;
+  border: 1px solid var(--border-color);
+  border-radius: $radius-card;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  transition:
+    box-shadow $transition-base,
+    transform $transition-base;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+}

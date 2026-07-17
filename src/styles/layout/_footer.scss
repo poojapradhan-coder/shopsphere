@@ -1,0 +1,47 @@
+@use '../abstracts/variables' as *;
+
+.site-footer {
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  padding-block: $space-12;
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: $space-8;
+}
+
+.site-footer__section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.site-footer__title {
+  margin: 0;
+  color: var(--button-text);
+  font-size: $font-size-body;
+  line-height: $line-height-base;
+}
+
+.site-footer__links,
+.site-footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+}
+
+.site-footer__links {
+  flex-direction: column;
+}
+
+.site-footer__link {
+  color: var(--footer-text);
+  text-decoration: none;
+  transition: color $transition-base;
+}
+
+.site-footer__link:hover {
+  color: var(--button-text);
+}

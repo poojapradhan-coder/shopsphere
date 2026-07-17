@@ -1,0 +1,43 @@
+@if (product; as item) {
+  <article class="product-detail container">
+    <a class="product-detail__back" routerLink="/products">← Back to collection</a>
+    <div class="product-detail__layout">
+      <div class="product-detail__image-wrap">
+        <img [src]="item.imageUrl" [alt]="item.name" width="900" height="900" />
+      </div>
+      <div class="product-detail__content">
+        <p class="eyebrow">{{ item.category }}</p>
+        <h1>{{ item.name }}</h1>
+        <div class="product-detail__rating">★ {{ item.rating }} <span>({{ item.reviewCount }} reviews)</span></div>
+        <p class="product-detail__description">{{ item.description }}</p>
+        <strong class="product-detail__price">{{ item.price | currency: 'USD' : 'symbol' : '1.0-0' }}</strong>
+        <p class="product-detail__stock">{{ item.stock }} available</p>
+        <div class="product-detail__actions">
+          <div class="quantity-control" aria-label="Quantity">
+            <button type="button" aria-label="Decrease quantity" (click)="decreaseQuantity()">−</button>
+            <span>{{ quantity() }}</span>
+            <button type="button" aria-label="Increase quantity" (click)="increaseQuantity()">+</button>
+          </div>
+          <button class="btn" type="button">Add to cart</button>
+        </div>
+        <p class="product-detail__note">Free delivery on orders over $75 · Secure checkout</p>
+      </div>
+    </div>
+
+    @defer (on viewport) {
+      <section class="product-detail__reviews" aria-labelledby="reviews-heading">
+        <p class="eyebrow">Community notes</p>
+        <h2 id="reviews-heading">Loved by {{ item.reviewCount }} shoppers</h2>
+        <p>Reviews and recommendations will be loaded from the catalog service in the next phase.</p>
+      </section>
+    } @placeholder {
+      <div class="product-detail__reviews-placeholder" aria-hidden="true"></div>
+    }
+  </article>
+} @else {
+  <section class="container product-not-found">
+    <p class="eyebrow">Product unavailable</p>
+    <h1>We couldn’t find that item.</h1>
+    <a class="btn" routerLink="/products">Browse the collection</a>
+  </section>
+}

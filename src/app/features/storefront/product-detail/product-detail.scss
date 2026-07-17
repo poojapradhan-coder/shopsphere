@@ -1,0 +1,26 @@
+@use '../../../../styles/abstracts/variables' as *;
+
+.product-detail { padding-block: clamp(28px, 5vw, 64px); }
+.product-detail__back { display: inline-block; margin-bottom: $space-8; color: var(--text-secondary); text-decoration: none; }
+.product-detail__layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); align-items: center; gap: clamp(32px, 8vw, 104px); }
+.product-detail__image-wrap { overflow: hidden; border-radius: $radius-card; background: var(--bg-card); }
+.product-detail__image-wrap img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.product-detail__content h1 { max-width: 540px; font-size: clamp(38px, 5vw, 64px); letter-spacing: -.05em; line-height: 1; }
+.eyebrow { margin-bottom: $space-3; color: var(--primary-color); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.product-detail__rating { margin-top: $space-4; color: var(--primary-color); }
+.product-detail__rating span, .product-detail__note { color: var(--text-secondary); }
+.product-detail__description { max-width: 500px; margin-block: $space-8; color: var(--text-secondary); font-size: 18px; }
+.product-detail__price { display: block; font-size: 32px; }
+.product-detail__stock { margin-top: $space-2; color: var(--success-color); font-size: 14px; }
+.product-detail__actions { display: flex; flex-wrap: wrap; gap: $space-3; margin-top: $space-6; }
+.quantity-control { display: inline-flex; min-height: $control-height; align-items: center; gap: $space-4; padding-inline: $space-2; border: 1px solid var(--border-color); border-radius: $radius-button; }
+.quantity-control button { width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--text-primary); font-size: 20px; cursor: pointer; }
+.quantity-control button:hover { background: var(--bg-primary); }
+.product-detail__note { margin-top: $space-4; font-size: 14px; }
+.product-detail__reviews { margin-top: clamp(56px, 10vw, 120px); padding: clamp(28px, 5vw, 56px); border-radius: $radius-card; background: var(--bg-card); }
+.product-detail__reviews h2 { font-size: clamp(28px, 4vw, 42px); }
+.product-detail__reviews p:last-child { margin-top: $space-3; color: var(--text-secondary); }
+.product-detail__reviews-placeholder { min-height: 180px; margin-top: 64px; }
+.product-not-found { padding-block: 96px; }
+.product-not-found h1 { margin-bottom: $space-8; }
+@media (max-width: 767px) { .product-detail__layout { grid-template-columns: 1fr; } }

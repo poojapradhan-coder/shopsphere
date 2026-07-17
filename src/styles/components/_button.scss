@@ -1,0 +1,58 @@
+@use '../abstracts/variables' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  min-height: $control-height;
+  padding: 0 $space-6;
+  border: 1px solid transparent;
+  border-radius: $radius-button;
+  background: var(--primary-color);
+  color: var(--button-text, var(--bg-card));
+  cursor: pointer;
+  transition:
+    background-color $transition-base,
+    border-color $transition-base,
+    box-shadow $transition-base,
+    opacity $transition-base;
+}
+
+.btn:hover:not(:disabled, .is-disabled) {
+  background: var(--primary-color-hover);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn:disabled,
+.btn.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn--secondary {
+  background: var(--secondary-color);
+}
+
+.btn--secondary:hover:not(:disabled, .is-disabled) {
+  background: var(--secondary-color);
+}
+
+.btn--outline {
+  background: transparent;
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.btn--outline:hover:not(:disabled, .is-disabled) {
+  background: transparent;
+  border-color: var(--primary-color);
+}
+
+.btn--danger {
+  background: var(--danger-color);
+}
+
+.btn--danger:hover:not(:disabled, .is-disabled) {
+  background: var(--danger-color);
+}

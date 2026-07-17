@@ -1,0 +1,53 @@
+<section class="catalog-hero">
+  <div class="container catalog-hero__content">
+    <p class="eyebrow">Thoughtfully selected</p>
+    <h1>Find something good.</h1>
+    <p class="catalog-hero__intro">A calm, curated collection of useful things for everyday living.</p>
+    <label class="visually-hidden" for="catalog-search">Search products</label>
+    <input id="catalog-search" class="input catalog-search" type="search" [value]="searchTerm()" (input)="updateSearch($event)" placeholder="Search the collection" />
+  </div>
+</section>
+
+<section class="container catalog-section" aria-labelledby="catalog-heading">
+  <div class="catalog-section__header">
+    <div>
+      <p class="eyebrow">ShopSphere collection</p>
+      <h2 id="catalog-heading">Popular right now</h2>
+    </div>
+    <span class="catalog-section__count">{{ filteredProducts().length }} items</span>
+  </div>
+
+  <div class="catalog-categories" aria-label="Product categories">
+    @for (category of categories(); track category) {
+      <button class="category-chip" [class.is-active]="selectedCategory() === category" type="button" (click)="setCategory(category)">
+        {{ category }}
+      </button>
+    }
+  </div>
+
+  @if (filteredProducts().length) {
+    <div class="product-grid">
+      @for (product of filteredProducts(); track product.id) {
+        <a class="product-card" [routerLink]="['/products', product.slug]">
+          <div class="product-card__image-wrap">
+            <img [src]="product.imageUrl" [alt]="product.name" width="900" height="900" loading="lazy" />
+            <span class="product-card__category">{{ product.category }}</span>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__heading">
+              <h3>{{ product.name }}</h3>
+              <strong>{{ product.price | currency: 'USD' : 'symbol' : '1.0-0' }}</strong>
+            </div>
+            <p>{{ product.description }}</p>
+            <span class="product-card__rating">★ {{ product.rating }} <small>({{ product.reviewCount }})</small></span>
+          </div>
+        </a>
+      }
+    </div>
+  } @else {
+    <div class="catalog-empty">
+      <h3>No products match that search.</h3>
+      <p>Try another search term or choose a different category.</p>
+    </div>
+  }
+</section>

@@ -1,0 +1,8 @@
+@use '../abstracts/variables' as *;
+
+.container {
+  width: 100%;
+  max-width: $container-max-width;
+  margin-inline: auto;
+  padding-inline: $space-4;
+}

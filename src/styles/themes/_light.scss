@@ -1,0 +1,35 @@
+:root,
+[data-theme='light'] {
+  --bg-primary: #f8fafc;
+  --bg-card: #ffffff;
+
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+
+  --primary-color: #2563eb;
+  --primary-color-hover: #1d4ed8;
+  --secondary-color: #0ea5e9;
+  --button-text: #ffffff;
+  --success-color: #22c55e;
+  --danger-color: #ef4444;
+
+  --border-color: #e2e8f0;
+  --input-border-color: #cbd5e1;
+  --focus-ring: #93c5fd;
+  --footer-bg: #1e293b;
+  --footer-text: #cbd5e1;
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.1);
+
+  --color-background: var(--bg-primary);
+  --color-card: var(--bg-card);
+  --color-primary: var(--primary-color);
+  --color-primary-hover: var(--primary-color-hover);
+  --color-secondary: var(--secondary-color);
+  --color-text: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border-color);
+  --color-success: var(--success-color);
+  --color-danger: var(--danger-color);
+}

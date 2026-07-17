@@ -1,1 +1,13 @@
 /* You can add global styles to this file, and also import other style files */
+@use 'styles/themes/light';
+@use 'styles/themes/dark';
+@use 'styles/base/reset';
+@use 'styles/base/global';
+@use 'styles/base/typography';
+@use 'styles/layout/container';
+@use 'styles/layout/header';
+@use 'styles/layout/footer';
+@use 'styles/layout/responsive';
+@use 'styles/components/button';
+@use 'styles/components/input';
+@use 'styles/components/card';

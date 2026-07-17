@@ -1,0 +1,68 @@
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__logo" routerLink="/" aria-label="ShopSphere home" (click)="closeNavigation()">
+      <span class="site-header__mark" aria-hidden="true">S</span>
+      <span>ShopSphere</span>
+    </a>
+
+    <button
+      class="site-header__menu-button"
+      type="button"
+      aria-controls="primary-navigation"
+      [attr.aria-expanded]="isNavigationOpen()"
+      [attr.aria-label]="isNavigationOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+      (click)="toggleNavigation()"
+    >
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="site-header__desktop-search">
+      <label class="visually-hidden" for="site-search">Search products</label>
+      <input id="site-search" class="input" type="search" placeholder="Search products (coming soon)" disabled />
+    </div>
+
+    <nav id="primary-navigation" class="site-header__actions" [class.is-open]="isNavigationOpen()" aria-label="Primary navigation">
+      <a class="site-header__action" routerLink="/" (click)="closeNavigation()">Home</a>
+      <a class="site-header__action" routerLink="/" (click)="closeNavigation()">Wishlist</a>
+      <a class="site-header__action" routerLink="/" (click)="closeNavigation()">Cart <span class="site-header__count" aria-label="0 items">0</span></a>
+      @if (authService.isLoggedIn()) {
+        <a class="site-header__action" [routerLink]="authService.hasRole(['seller', 'admin']) ? '/admin' : '/'" (click)="closeNavigation()">{{ authService.currentUser()?.name }}</a>
+        <button class="site-header__action site-header__action--button" type="button" (click)="authService.logout(); closeNavigation()">Sign out</button>
+      } @else {
+        <a class="site-header__action" routerLink="/auth/login" (click)="closeNavigation()">Sign in</a>
+      }
+
+      <button
+        class="theme-toggle"
+        type="button"
+        [attr.aria-label]="themeService.isDarkTheme() ? 'Switch to light theme' : 'Switch to dark theme'"
+        [attr.title]="themeService.isDarkTheme() ? 'Switch to light theme' : 'Switch to dark theme'"
+        (click)="themeService.toggleTheme()"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+        >
+          @if (themeService.isDarkTheme()) {
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          } @else {
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          }
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>

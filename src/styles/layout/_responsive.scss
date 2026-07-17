@@ -1,0 +1,32 @@
+@use '../abstracts/variables' as *;
+
+.auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: $space-6;
+}
+
+.auto-grid--compact {
+  gap: $space-4;
+}
+
+.auto-grid--spacious {
+  gap: $space-8;
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-4;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.fluid-section {
+  padding-block: clamp(#{$space-8}, 6vw, #{$space-20});
+}

@@ -1,0 +1,35 @@
+@use '../abstracts/variables' as *;
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  min-height: $control-height;
+  padding: $space-3 $space-4;
+  border: 1px solid var(--input-border-color);
+  border-radius: $radius-input;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  transition:
+    border-color $transition-base,
+    outline-color $transition-base,
+    box-shadow $transition-base;
+}
+
+.textarea {
+  min-height: $space-20;
+  resize: vertical;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+  border-color: var(--primary-color);
+  outline: 2px solid var(--primary-color);
+  outline-offset: 0;
+}
