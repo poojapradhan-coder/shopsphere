@@ -24,7 +24,7 @@
     <nav id="primary-navigation" class="site-header__actions" [class.is-open]="isNavigationOpen()" aria-label="Primary navigation">
       <a class="site-header__action" routerLink="/" (click)="closeNavigation()">Home</a>
       <a class="site-header__action" routerLink="/" (click)="closeNavigation()">Wishlist</a>
-      <a class="site-header__action" routerLink="/" (click)="closeNavigation()">Cart <span class="site-header__count" aria-label="0 items">0</span></a>
+      <a class="site-header__action" routerLink="/cart" (click)="closeNavigation()">Cart <span class="site-header__count" [attr.aria-label]="cart.itemCount() + ' items'">{{ cart.itemCount() }}</span></a>
       @if (authService.isLoggedIn()) {
         <a class="site-header__action" [routerLink]="authService.hasRole(['seller', 'admin']) ? '/admin' : '/'" (click)="closeNavigation()">{{ authService.currentUser()?.name }}</a>
         <button class="site-header__action site-header__action--button" type="button" (click)="authService.logout(); closeNavigation()">Sign out</button>

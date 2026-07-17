@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { BehaviorSubject, Subject } from 'rxjs';
 import { Product } from '../../../shared/models/product.model';
 import { CatalogService } from '../../../core/services/catalog.service';
 
@@ -18,28 +19,30 @@ export class ProductListComponent {
   protected readonly searchTerm = signal('');
   protected readonly selectedCategory = signal('All');
   protected readonly categories = computed(() => ['All', ...new Set(this.products().map((product) => product.category))]);
-  protected readonly filteredProducts = computed(() => {
-    const query = this.searchTerm().trim().toLowerCase();
-    const category = this.selectedCategory();
-    return this.products().filter((product) => {
-      const matchesSearch = !query || `${product.name} ${product.description} ${product.category}`.toLowerCase().includes(query);
-      return matchesSearch && (category === 'All' || product.category === category);
-    });
-  });
+  protected readonly filteredProducts = signal<Product[]>([]);
+  private readonly searchInput$ = new Subject<string>();
+  private readonly categoryInput$ = new BehaviorSubject('All');
 
   constructor() {
     this.catalog.getProducts().subscribe((products) => this.products.set(products));
+    this.catalog.searchProducts(this.searchInput$, this.categoryInput$).subscribe((products) => this.filteredProducts.set(products));
     this.route.queryParamMap.subscribe((params) => {
       this.searchTerm.set(params.get('q') ?? '');
       this.selectedCategory.set(params.get('category') ?? 'All');
+      this.searchInput$.next(params.get('q') ?? '');
+      this.categoryInput$.next(params.get('category') ?? 'All');
     });
   }
 
   protected setCategory(category: string): void {
     this.selectedCategory.set(category);
+    this.categoryInput$.next(category);
+    this.searchInput$.next(this.searchTerm());
   }
 
   protected updateSearch(event: Event): void {
-    this.searchTerm.set((event.target as HTMLInputElement).value);
+    const value = (event.target as HTMLInputElement).value;
+    this.searchTerm.set(value);
+    this.searchInput$.next(value);
   }
 }

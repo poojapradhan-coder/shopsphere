@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { RouterLink } from '@angular/router';
 import { ThemeService } from '../../../core/services/theme.service';
 import { AuthService } from '../../../core/auth/auth.service';
+import { CartStore } from '../../../state/cart/cart.store';
 
 @Component({
   selector: 'app-header',
@@ -12,6 +13,7 @@ import { AuthService } from '../../../core/auth/auth.service';
 export class HeaderComponent {
   protected readonly themeService = inject(ThemeService);
   protected readonly authService = inject(AuthService);
+  protected readonly cart = inject(CartStore);
   protected readonly isNavigationOpen = signal(false);
 
   protected toggleNavigation(): void {

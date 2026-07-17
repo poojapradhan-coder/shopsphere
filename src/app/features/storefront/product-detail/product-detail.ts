@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { CurrencyPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Product } from '../../../shared/models/product.model';
+import { CartStore } from '../../../state/cart/cart.store';
 
 @Component({
   selector: 'app-product-detail',
@@ -12,6 +13,7 @@ import { Product } from '../../../shared/models/product.model';
 })
 export class ProductDetailComponent {
   private readonly route = inject(ActivatedRoute);
+  private readonly cart = inject(CartStore);
   protected readonly quantity = signal(1);
   protected readonly product = this.route.snapshot.data['product'] as Product | undefined;
 
@@ -21,5 +23,9 @@ export class ProductDetailComponent {
 
   protected decreaseQuantity(): void {
     this.quantity.update((value) => Math.max(1, value - 1));
+  }
+
+  protected addToCart(): void {
+    if (this.product) this.cart.add(this.product, this.quantity());
   }
 }
