@@ -8,6 +8,15 @@ export interface OrderItem {
   unitPrice: number;
 }
 
+export interface ShippingAddress {
+  name: string;
+  address: string;
+  city: string;
+  state: string;
+  postalCode: string;
+  country: string;
+}
+
 export interface Order {
   id: string;
   customerId: string;
@@ -15,4 +24,6 @@ export interface Order {
   total: number;
   status: OrderStatus;
   createdAt: string;
+  shippingAddress: ShippingAddress;
+  paymentMethod: string;
 }

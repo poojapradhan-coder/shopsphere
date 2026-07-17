@@ -1,0 +1,44 @@
+<section class="admin-orders container">
+  <div class="admin-panel-header">
+    <div>
+      <p class="eyebrow">Admin orders</p>
+      <h1>Manage orders</h1>
+      <p class="admin-panel__intro">Review order activity, update fulfillment status, and keep your storefront running smoothly.</p>
+    </div>
+    <a class="btn" routerLink="/admin">Back to dashboard</a>
+  </div>
+
+  @if (orders().length) {
+    <div class="orders-grid">
+      @for (order of orders(); track order.id) {
+        <app-card>
+          <div card-title>
+            <span>Order #{{ order.id }}</span>
+            <strong>{{ order.total | currency:'USD' }}</strong>
+          </div>
+          <div>
+            <p><strong>Status</strong></p>
+            <select class="input" [disabled]="!canUpdate()" (change)="updateStatus(order.id, $event)">
+              @for (status of statuses; track status) {
+                <option [selected]="order.status === status" [value]="status">{{ status }}</option>
+              }
+            </select>
+            <p><strong>Placed</strong> {{ order.createdAt | date:'medium' }}</p>
+          </div>
+          <div>
+            <p><strong>Items</strong></p>
+            <ul class="order-items">
+              @for (item of order.items; track item.productId) {
+                <li>{{ item.quantity }} × {{ item.productName }}</li>
+              }
+            </ul>
+          </div>
+        </app-card>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <p>No orders yet. Once customers complete checkout, orders will appear here.</p>
+    </div>
+  }
+</section>

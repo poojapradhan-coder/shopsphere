@@ -1,0 +1,31 @@
+<section class="order-confirmation container">
+  @if (order) {
+    <div class="confirmation-card">
+      <p class="eyebrow">Order received</p>
+      <h1>Thanks for your purchase.</h1>
+      <p>Your order <strong>#{{ order.id }}</strong> has been placed successfully.</p>
+      <div class="order-meta">
+        <div><strong>Status</strong><span>{{ order.status }}</span></div>
+        <div><strong>Placed</strong><span>{{ order.createdAt | date:'mediumDate' }}</span></div>
+      </div>
+      <div class="order-details">
+        <h2>Items</h2>
+        <ul>
+          @for (item of order.items; track item.productId) {
+            <li>{{ item.quantity }} × {{ item.productName }} — {{ item.unitPrice | currency:'USD' }}</li>
+          }
+        </ul>
+      </div>
+      <div class="order-summary">
+        <span>Total</span><strong>{{ order.total | currency:'USD' }}</strong>
+      </div>
+      <a class="btn" routerLink="/products">Continue shopping</a>
+    </div>
+  } @else {
+    <div class="confirmation-card">
+      <p class="eyebrow">Order not found</p>
+      <h1>We couldn’t locate that order.</h1>
+      <a class="btn" routerLink="/products">Browse products</a>
+    </div>
+  }
+</section>

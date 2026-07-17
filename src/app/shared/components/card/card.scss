@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+
+.card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+}
+
+.card__header,
+.card__footer {
+  display: contents;
+}
+
+.card__body {
+  display: contents;
+}

@@ -1,13 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, NgOptimizedImage } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { VirtualListComponent } from '../../../shared/components/virtual-list/virtual-list';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { Product } from '../../../shared/models/product.model';
 import { CatalogService } from '../../../core/services/catalog.service';
 
 @Component({
   selector: 'app-product-list',
-  imports: [CurrencyPipe, RouterLink],
+  imports: [CurrencyPipe, RouterLink, VirtualListComponent, NgOptimizedImage],
   templateUrl: './product-list.html',
   styleUrl: './product-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

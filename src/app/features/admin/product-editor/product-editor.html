@@ -1,0 +1,39 @@
+<section class="product-editor container">
+  <div class="editor-header">
+    <div>
+      <p class="eyebrow">{{ isEditMode() ? 'Edit product' : 'Add product' }}</p>
+      <h1>{{ isEditMode() ? 'Update product details' : 'Create a new product' }}</h1>
+      <p class="admin-panel__intro">Publish catalog items that customers can browse and purchase.</p>
+    </div>
+    <a class="btn" routerLink="/admin/inventory">Back to inventory</a>
+  </div>
+
+  <form [formGroup]="form" class="product-editor-form" (ngSubmit)="submit()" novalidate>
+    <label for="name">Product name</label>
+    <input id="name" class="input" type="text" formControlName="name" />
+
+    <label for="description">Description</label>
+    <textarea id="description" class="input" rows="4" formControlName="description"></textarea>
+
+    <label for="category">Category</label>
+    <input id="category" class="input" type="text" formControlName="category" />
+
+    <label for="price">Price</label>
+    <input id="price" class="input" type="number" formControlName="price" />
+
+    <label for="stock">Stock</label>
+    <input id="stock" class="input" type="number" formControlName="stock" />
+
+    <label for="imageUrl">Image URL</label>
+    <input id="imageUrl" class="input" type="text" formControlName="imageUrl" />
+
+    <div class="editor-actions">
+      <button class="btn btn--outline" type="button" routerLink="/admin/inventory">Cancel</button>
+      <button class="btn btn--primary" type="submit">{{ isEditMode() ? 'Save changes' : 'Create product' }}</button>
+    </div>
+
+    @if (errorMessage()) {
+      <p class="form-error">{{ errorMessage() }}</p>
+    }
+  </form>
+</section>

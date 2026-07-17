@@ -1,0 +1,13 @@
+.product-editor { padding-block: clamp(32px, 6vw, 72px); }
+
+.editor-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+
+.product-editor-form { display: grid; gap: 1rem; max-width: 680px; }
+
+.editor-actions { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1rem; }
+
+.form-error { color: var(--danger-color); }
+
+@media (max-width: 767px) {
+  .editor-header { display: grid; }
+}

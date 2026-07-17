@@ -1,0 +1,15 @@
+.admin-inventory { padding-block: clamp(32px, 6vw, 72px); }
+
+.admin-panel-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+
+.inventory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+.empty-state { padding: 2rem; border: 1px dashed var(--border-color); border-radius: var(--radius-card); background: var(--bg-card); color: var(--text-secondary); }
+
+@media (max-width: 1023px) {
+  .inventory-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 767px) {
+  .admin-panel-header, .inventory-grid { display: grid; grid-template-columns: 1fr; }
+}

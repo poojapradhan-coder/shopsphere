@@ -1,0 +1,13 @@
+.virtual-viewport { overflow: auto; height: 70vh; }
+.virtual-grid { display: grid; gap: 1rem; padding: 0 0.25rem; box-sizing: border-box; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.virtual-item { box-sizing: border-box; }
+.virtual-padding { width: 100%; }
+
+@media (max-width: 1023px) {
+	.virtual-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+}
+
+@media (max-width: 767px) {
+	.virtual-viewport { height: auto; }
+	.virtual-grid { grid-template-columns: 1fr; }
+}

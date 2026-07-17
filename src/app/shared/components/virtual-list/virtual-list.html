@@ -1,0 +1,13 @@
+<div #viewport class="virtual-viewport" role="list">
+  <div class="virtual-padding" [style.height.px]="topPadding"></div>
+
+  <div class="virtual-grid">
+    <ng-container *ngFor="let item of visibleItems()">
+      <div class="virtual-item" role="listitem">
+        <ng-container *ngTemplateOutlet="itemTemplate; context: { $implicit: item }"></ng-container>
+      </div>
+    </ng-container>
+  </div>
+
+  <div class="virtual-padding" [style.height.px]="bottomPadding"></div>
+</div>

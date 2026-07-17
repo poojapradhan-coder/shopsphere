@@ -26,24 +26,45 @@
   </div>
 
   @if (filteredProducts().length) {
-    <div class="product-grid">
-      @for (product of filteredProducts(); track product.id) {
-        <a class="product-card" [routerLink]="['/products', product.slug]">
-          <div class="product-card__image-wrap">
-            <img [src]="product.imageUrl" [alt]="product.name" width="900" height="900" loading="lazy" />
-            <span class="product-card__category">{{ product.category }}</span>
-          </div>
-          <div class="product-card__body">
-            <div class="product-card__heading">
-              <h3>{{ product.name }}</h3>
-              <strong>{{ product.price | currency: 'USD' : 'symbol' : '1.0-0' }}</strong>
+    @if (filteredProducts().length <= 12) {
+      <div class="product-grid">
+        @for (product of filteredProducts(); track product.id) {
+          <a class="product-card" [routerLink]="['/products', product.slug]">
+            <div class="product-card__image-wrap">
+              <img [ngSrc]="product.imageUrl" [alt]="product.name" width="900" height="900" />
+              <span class="product-card__category">{{ product.category }}</span>
             </div>
-            <p>{{ product.description }}</p>
-            <span class="product-card__rating">★ {{ product.rating }} <small>({{ product.reviewCount }})</small></span>
-          </div>
-        </a>
-      }
-    </div>
+            <div class="product-card__body">
+              <div class="product-card__heading">
+                <h3>{{ product.name }}</h3>
+                <strong>{{ product.price | currency: 'USD' : 'symbol' : '1.0-0' }}</strong>
+              </div>
+              <p>{{ product.description }}</p>
+              <span class="product-card__rating">★ {{ product.rating }} <small>({{ product.reviewCount }})</small></span>
+            </div>
+          </a>
+        }
+      </div>
+    } @else {
+      <app-virtual-list [items]="filteredProducts()" [itemHeight]="360">
+        <ng-template let-product>
+          <a class="product-card" [routerLink]="['/products', product.slug]">
+            <div class="product-card__image-wrap">
+              <img [src]="product.imageUrl" [alt]="product.name" width="900" height="900" loading="lazy" />
+              <span class="product-card__category">{{ product.category }}</span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__heading">
+                <h3>{{ product.name }}</h3>
+                <strong>{{ product.price | currency: 'USD' : 'symbol' : '1.0-0' }}</strong>
+              </div>
+              <p>{{ product.description }}</p>
+              <span class="product-card__rating">★ {{ product.rating }} <small>({{ product.reviewCount }})</small></span>
+            </div>
+          </a>
+        </ng-template>
+      </app-virtual-list>
+    }
   } @else {
     <div class="catalog-empty">
       <h3>No products match that search.</h3>

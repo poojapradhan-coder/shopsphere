@@ -1,0 +1,91 @@
+<section class="checkout-page container">
+  <div class="checkout-header"><p class="eyebrow">Checkout</p><h1>Secure checkout</h1></div>
+
+  <div class="checkout-grid">
+    <app-card>
+      <div card-title><p class="eyebrow">Order summary</p></div>
+      <div>
+        <ul class="checkout-items">
+          @for (item of cartItems(); track item.product.id) {
+            <li>
+              <span>{{ item.product.name }}</span>
+              <strong>{{ item.quantity }} × {{ item.product.price | currency: 'USD' }}</strong>
+            </li>
+          }
+        </ul>
+      </div>
+      <div card-footer>
+        <span>Total</span>
+        <strong>{{ cartTotal() | currency: 'USD' }}</strong>
+      </div>
+    </app-card>
+
+    <form [formGroup]="form" class="checkout-form" (ngSubmit)="submit()" novalidate>
+      <app-card>
+        <div card-title><p class="eyebrow">Shipping information</p></div>
+        <label for="shippingName">Name</label>
+        <input id="shippingName" class="input" type="text" formControlName="shippingName" />
+        <label for="shippingAddress">Address</label>
+        <input id="shippingAddress" class="input" type="text" formControlName="shippingAddress" />
+        <label for="shippingCity">City</label>
+        <input id="shippingCity" class="input" type="text" formControlName="shippingCity" />
+        <label for="shippingState">State</label>
+        <input id="shippingState" class="input" type="text" formControlName="shippingState" />
+        <label for="shippingPostalCode">Postal code</label>
+        <input id="shippingPostalCode" class="input" type="text" formControlName="shippingPostalCode" />
+        <label for="shippingCountry">Country</label>
+        <input id="shippingCountry" class="input" type="text" formControlName="shippingCountry" />
+      </app-card>
+
+      <app-card>
+        <div card-title><p class="eyebrow">Payment details</p></div>
+        <label for="paymentMethod">Payment method</label>
+        <select id="paymentMethod" class="input" formControlName="paymentMethod">
+          <option value="card">Credit card</option>
+          <option value="paypal">PayPal</option>
+        </select>
+
+        @if (form.get('paymentMethod')?.value === 'card') {
+          <label for="cardNumber">Card number</label>
+          <input id="cardNumber" class="input" type="text" inputmode="numeric" formControlName="cardNumber" />
+          <label for="cardExpiry">Expiry (MM/YY)</label>
+          <input id="cardExpiry" class="input" type="text" formControlName="cardExpiry" />
+          <label for="cardCvv">CVV</label>
+          <input id="cardCvv" class="input" type="text" inputmode="numeric" formControlName="cardCvv" />
+        }
+
+        @if (form.get('paymentMethod')?.value === 'paypal') {
+          <label for="paypalEmail">PayPal email</label>
+          <input id="paypalEmail" class="input" type="email" formControlName="paypalEmail" />
+        }
+      </app-card>
+
+      <app-card>
+        <div card-title><p class="eyebrow">Ready to place order</p></div>
+        <button class="btn" type="button" (click)="openPreview()">Preview order</button>
+        <button class="btn btn--primary" type="submit" [disabled]="isSubmitting()">Place order</button>
+        @if (errorMessage()) {
+          <div class="form-error">{{ errorMessage() }}</div>
+        }
+      </app-card>
+    </form>
+  </div>
+
+  <app-modal [open]="previewOpen()" title="Order preview" (close)="closePreview()">
+    <div modal-body>
+      <p><strong>Shipping</strong></p>
+      <p>{{ shippingAddressValue }}</p>
+      <p><strong>Payment</strong> {{ form.get('paymentMethod')?.value }}</p>
+      <p><strong>Items</strong></p>
+      <ul class="checkout-items">
+        @for (item of cartItems(); track item.product.id) {
+          <li>{{ item.quantity }} × {{ item.product.name }} — {{ item.product.price | currency: 'USD' }}</li>
+        }
+      </ul>
+      <p class="checkout-preview-total">Total: {{ cartTotal() | currency: 'USD' }}</p>
+    </div>
+    <div modal-footer>
+      <button class="btn btn--outline" type="button" (click)="closePreview()">Close</button>
+    </div>
+  </app-modal>
+</section>

@@ -1,0 +1,13 @@
+.order-confirmation { padding-block: clamp(32px, 6vw, 72px); }
+
+.confirmation-card { display: grid; gap: 1.5rem; padding: 2rem; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-card); }
+
+.order-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+
+.order-meta div, .order-summary { display: flex; justify-content: space-between; gap: 1rem; }
+
+.order-details ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+
+@media (max-width: 767px) {
+  .order-meta { grid-template-columns: 1fr; }
+}
